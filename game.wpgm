@@ -11,8 +11,10 @@ program farmville {
 
 	//  VISUALES
  	game.addVisualCharacter(personaje)
- 	game.addVisual(new Maiz()) // Se agrega a modo de prueba
- 	
+ 	game.addVisual(new Maiz(position = game.at(1,1))) // Se agrega a modo de prueba
+ 	keyboard.m().onPressDo({personaje.sembrar("M")})
+	keyboard.t().onPressDo({personaje.sembrar("T")})
+	keyboard.o().onPressDo({personaje.sembrar("Tomaco")})
  	//  COMIENZA
 	game.start()
 }
