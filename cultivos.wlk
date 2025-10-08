@@ -15,6 +15,23 @@ class Maiz {
 
 }
 
+object maizFactory {
+  method crear() {
+	return game.addVisual(new Maiz(position = personaje.position()))
+  }
+}
+
+object trigoFactory {
+  method crear() {
+	return game.addVisual(new Trigo(position = personaje.position()))
+  }
+}
+object tomacoFactory {
+  method crear() {
+	return game.addVisual(new Tomaco(position = personaje.position()))
+  }
+}
+
 class Trigo{
 	const position
 
