@@ -16,25 +16,30 @@ class Maiz {
 	method cosechar() {
 	  if (esAdulto == 1){
 		game.removeVisual(self)
+		granja.agregarAPlantasCosechadas(self)
 	  }
+	}
+	method precio() {
+	  return 150
 	}
 }
 
 
 object maizFactory {
   method crear() {
-	return game.addVisual(new Maiz(position = personaje.position()))
+	game.addVisual(new Maiz(position = personaje.position()))
   }
 }
 
 object trigoFactory {
   method crear() {
-	return game.addVisual(new Trigo(position = personaje.position()))
+	game.addVisual(new Trigo(position = personaje.position()))
   }
 }
 object tomacoFactory {
+	
   method crear() {
-	return game.addVisual(new Tomaco(position = personaje.position()))
+	game.addVisual(new Tomaco(position = personaje.position()))
   }
 }
 
@@ -71,6 +76,14 @@ class Trigo{
 	method cosechar() {
 	  if (estado >= 2){
 		game.removeVisual(self)
+		granja.agregarAPlantasCosechadas(self)
+	  }
+	}
+	method precio() {
+	  if (estado < 2){
+		return 0
+	  }else{
+		return (estado - 1) * 100
 	  }
 	}
 }
@@ -95,5 +108,9 @@ class Tomaco{
 	}
 	method cosechar() {
 	  game.removeVisual(self)
+	  granja.agregarAPlantasCosechadas(self)
+	}
+	method precio() {
+	  return 80
 	}
 }
