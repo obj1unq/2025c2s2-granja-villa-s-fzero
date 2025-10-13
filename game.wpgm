@@ -15,6 +15,9 @@ program farmville {
  	keyboard.m().onPressDo({personaje.sembrar(maizFactory)})
 	keyboard.t().onPressDo({personaje.sembrar(trigoFactory)})
 	keyboard.o().onPressDo({personaje.sembrar(tomacoFactory)})
+	keyboard.r().onPressDo({personaje.regar()})
+	keyboard.c().onPressDo({personaje.cosechar()})
+
  	//  COMIENZA
 	game.start()
 }
