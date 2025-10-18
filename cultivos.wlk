@@ -67,9 +67,7 @@ class Trigo{
 		}
 	}
 	method crecer() {
-		if (!(estado <= 3)){
-			estado = 0
-		}else {
+		if (estado < 3){
 			estado += 1
 		}
 	}
@@ -101,9 +99,19 @@ class Tomaco{
 	}
 	method crecer() {
 	  if (position.y() == game.height()-1){
+		self.validarSiPuedeMover()
 		position = game.at(position.x(), 0)
 	  }else{
-		position = game.at(position.x(), position.y()+1)
+		self.validarSiPuedeMover()
+		position = position.up(1)
+	  }
+	}
+	method validarSiPuedeMover() {
+	  if (!game.getObjectsIn(game.at(position.x(), 0)).copyWithout(personaje).copyWithout(self).isEmpty()){
+		self.error("")
+	  }
+	  else if (!game.getObjectsIn(position.up(1)).copyWithout(personaje).isEmpty()){
+		self.error("")
 	  }
 	}
 	method cosechar() {
@@ -112,5 +120,73 @@ class Tomaco{
 	}
 	method precio() {
 	  return 80
+	}
+}
+
+
+class Aspersor {
+	const position 
+
+	method position() {
+	  return position
+	}
+	method image() {
+	  return "aspersor.png"
+	}
+	method comenzarARegar() {
+	  game.onTick(1000, "regarA", {self.regarDirecciones()})
+	}
+	method regarDirecciones() {
+	  direcciones.izquierda(position)
+	  direcciones.derecha(position)
+	  direcciones.arriba(position)
+	  direcciones.arribaIzquierda(position)
+	  direcciones.arribaDerecha(position)
+	  direcciones.abajo(position)
+	  direcciones.abajoIzquierda(position)
+	  direcciones.abajoDerecha(position)
+	}
+}
+
+object aspersorFactory {
+  method crear() {
+	const aspersor = new Aspersor(position = personaje.position())
+	game.addVisual(aspersor)
+	aspersor.comenzarARegar()
+  }
+}
+
+object direcciones{
+	method izquierda(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.left(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method arribaIzquierda(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.left(1).up(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method derecha(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.right(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method arribaDerecha(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.right(1).up(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method arriba(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.up(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method abajo(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.down(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method abajoDerecha(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.right(1).down(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
+	}
+	method abajoIzquierda(posicion) {
+      const objetosEn = game.getObjectsIn(posicion.left(1).down(1)).filter({objeto => objeto.className() == "cultivos.Tomaco" || objeto.className() == "cultivos.Maiz" || objeto.className() == "cultivos.Trigo"})
+		objetosEn.forEach({objeto => objeto.crecer()})
 	}
 }

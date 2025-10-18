@@ -12,6 +12,9 @@ program farmville {
 	//  VISUALES
  	game.addVisualCharacter(personaje)
  	game.addVisual(new Maiz(position = game.at(1,1))) // Se agrega a modo de prueba
+	game.addVisual(new Mercado(position = game.at(3,2),dineroDisponible = 1000))
+	game.addVisual(new Mercado(position = game.at(3,4),dineroDisponible = 100))
+	game.addVisual(new Mercado(position = game.at(6,2),dineroDisponible = 0))
  	keyboard.m().onPressDo({personaje.sembrar(maizFactory)})
 	keyboard.t().onPressDo({personaje.sembrar(trigoFactory)})
 	keyboard.o().onPressDo({personaje.sembrar(tomacoFactory)})
@@ -19,6 +22,7 @@ program farmville {
 	keyboard.c().onPressDo({personaje.cosechar()})
 	keyboard.space().onPressDo({personaje.decirDinero()})
 	keyboard.v().onPressDo({personaje.vender()})
+	keyboard.a().onPressDo({personaje.ponerAspersor()})
 
  	//  COMIENZA
 	game.start()
